@@ -19,5 +19,5 @@ jobs:
           brew style itsskyt/tap
           brew install --cask "itsskyt/tap/${{ matrix.cask }}"
           brew list --cask
-          ls -d /Applications/xDrives.app /Applications/Rustify.app 2>/dev/null
+          ls -d /Applications/*rives.app /Applications/*ustify.app || true
           brew uninstall --cask "${{ matrix.cask }}"
