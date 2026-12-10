@@ -12,7 +12,7 @@ jobs:
       matrix:
         cask: [xdrives, rustify]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           brew tap itsskyt/tap "$GITHUB_WORKSPACE"
           brew trust itsskyt/tap 2>/dev/null || true
