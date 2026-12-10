@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/readme/banner.webp" alt="brew tap: my apps for macOS" width="100%"></p>
+
 # Homebrew tap
 
 My apps for macOS, installed with [Homebrew](https://brew.sh).
