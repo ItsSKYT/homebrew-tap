@@ -1,0 +1,23 @@
+name: Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cask: [xdrives, rustify]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew tap itsskyt/tap "$GITHUB_WORKSPACE"
+          brew trust itsskyt/tap 2>/dev/null || true
+          brew style itsskyt/tap
+          brew install --cask "itsskyt/tap/${{ matrix.cask }}"
+          brew list --cask
+          ls -d /Applications/xDrives.app /Applications/Rustify.app 2>/dev/null
+          brew uninstall --cask "${{ matrix.cask }}"
