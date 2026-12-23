@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cask: [xdrives, rustify]
+        cask: [xdrives, oxytone, rustify] # rustify: the old name must keep working
     steps:
       - uses: actions/checkout@v5
       - run: |
@@ -19,5 +19,5 @@ jobs:
           brew style itsskyt/tap
           brew install --cask "itsskyt/tap/${{ matrix.cask }}"
           brew list --cask
-          ls -d /Applications/*rives.app /Applications/*ustify.app || true
+          ls -d /Applications/*rives.app /Applications/*ustify.app /Applications/*xytone.app || true
           brew uninstall --cask "${{ matrix.cask }}"

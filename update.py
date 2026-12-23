@@ -7,7 +7,7 @@ import urllib.request
 # cask -> (repo, {sha256 key in the cask: file name in the release})
 CASKS = {
     "xdrives": ("ItsSKYT/xDrives", {"arm": "xDrives-{v}-macos-arm64.dmg", "intel": "xDrives-{v}-macos-x64.dmg"}),
-    "rustify": ("ItsSKYT/rustify", {"": "Rustify-macos-arm64.zip"}),
+    "oxytone": ("ItsSKYT/Oxytone", {"": "Oxytone-macos-arm64.zip"}),
 }
 
 for cask, (repo, files) in CASKS.items():
@@ -24,6 +24,14 @@ for cask, (repo, files) in CASKS.items():
             break
         text = re.sub((rf'({key}:\s+)' if key else r"(sha256 )") + r'"[0-9a-f]{64}"', rf'\g<1>"{sha}"', text)
     else:
+        if cask == "oxytone":
+            # 0.2.0 was released as Rustify. The first Oxytone release (0.3.0) changes the file and app names
+            # and no longer needs Soloist. Later runs find nothing to replace.
+            text = text.replace("Rustify-macos-arm64.zip", "Oxytone-macos-arm64.zip").replace('app "Rustify.app"', 'app "Oxytone.app"')
+            text = re.sub(r"    Version 0\.2\.0 is still.*?soloist\.md\n", "", text, flags=re.S)
+            if "Oxytone-macos" in text:
+                readme = open("README.md").read()
+                open("README.md", "w").write(re.sub(r"Until Oxytone 0\.3\.0 is out.*\n\n", "", readme))
         text = re.sub(r'version "[^"]+"', f'version "{version}"', text, count=1)
         open(path, "w").write(text)
         print(f"{cask}: {version}")
