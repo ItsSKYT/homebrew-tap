@@ -19,6 +19,4 @@ brew install --cask itsskyt/tap/oxytone
 
 To update: `brew upgrade --cask xdrives oxytone`.
 
-Until Oxytone 0.3.0 is out, the cask installs 0.2.0, which still shows up as **Rustify** in Applications.
-
 The apps are not notarized. If macOS blocks the first launch, allow the app in **System Settings → Privacy & Security**.

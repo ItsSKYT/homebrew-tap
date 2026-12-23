@@ -1,8 +1,8 @@
 cask "oxytone" do
-  version "0.2.0"
-  sha256 "3beb0cee8ab93e535bfc0347b7ef1e829ee1e4c75dbbda3f3774814f0463daef"
+  version "0.3.0"
+  sha256 "7943bb4d7ed977d923e6ab3847143e6e4f70439946748f5049075d0fc8003cbe"
 
-  url "https://github.com/ItsSKYT/Oxytone/releases/download/v#{version}/Rustify-macos-arm64.zip"
+  url "https://github.com/ItsSKYT/Oxytone/releases/download/v#{version}/Oxytone-macos-arm64.zip"
   name "Oxytone"
   desc "Lightweight Spotify client (unofficial)"
   homepage "https://github.com/ItsSKYT/Oxytone"
@@ -15,7 +15,7 @@ cask "oxytone" do
   depends_on arch: :arm64
   depends_on macos: :ventura
 
-  app "Rustify.app"
+  app "Oxytone.app"
 
   zap trash: [
     "~/Library/Caches/oxytone",
@@ -25,8 +25,5 @@ cask "oxytone" do
   caveats <<~EOS
     Oxytone is not notarized. If macOS blocks it, allow it in
     System Settings > Privacy & Security.
-    Version 0.2.0 is still called Rustify in Applications. It needs
-    Spotify Premium and Spotify's Soloist player:
-      https://github.com/ItsSKYT/Oxytone/blob/main/docs/soloist.md
   EOS
 end
